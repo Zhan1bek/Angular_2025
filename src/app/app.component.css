@@ -1,0 +1,56 @@
+:root {
+  --gap: 16px;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+.about {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px var(--gap);
+  line-height: 1.6;
+  font-family: system-ui, Arial, sans-serif;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin: 0 0 8px 0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  margin-bottom: var(--gap);
+}
+
+.contacts {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.contacts a {
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+
+.note {
+  color: #666;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.foot {
+  text-align: center;
+  color: #777;
+  margin-top: 24px;
+  font-size: 14px;
+}
