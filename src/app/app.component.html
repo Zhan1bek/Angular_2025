@@ -1,11 +1,16 @@
 <section class="about">
   <header class="hero">
-    <h1>About Us</h1>
-    <p>We build useful tools and share knowledge.</p>
+    <h1>{{title}}</h1>
+    <p>{{mission}}</p>
   </header>
 
   <article class="card">
     <h2>Who we are</h2>
+    <img [src]="photoUrl" alt="Team photo" style="width:100%; max-width:560px; display:block; margin-top:12px; border-radius:8px;">
+    <div style="margin-top:12px; display:flex; gap:8px; align-items:center;">
+      <button (click)="addLike()">Like</button>
+      <span>Likes: {{ likes }}</span>
+    </div>
     <p>
       A small team of backend-first learners exploring frontend basics.
       This page is a course assignment built with Angular.
