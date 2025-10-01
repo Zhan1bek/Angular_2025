@@ -17,12 +17,36 @@
     </p>
   </article>
 
-  <article class="card">
+  <article class="card" [class.highlight]="likes >= 5">
     <h2>Contacts</h2>
     <ul class="contacts">
       <li>Telegram: <a href="https://t.me/Zhan1bek_1" target="_blank" rel="noopener">t.me/Zhan1bek_1 </a></li>
       <li>GitHub: <a href="https://github.com/Zhan1bek" target="_blank" rel="noopener">github.com/Zhan1bek</a></li>
     </ul>
+
+    <div style="margin-top:12px;">
+      <button (click)="toggleExtra()">{{ extraVisible ? 'Hide message' : 'Show message' }}</button>
+      <div *ngIf="extraVisible" style="margin-top:10px; padding:10px; background:#f7f7f7; border-radius:8px;">
+        Thank you for visiting!
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label style="display:block; margin-bottom:6px;">Enter your name</label>
+      <input [(ngModel)]="name" placeholder="Your name" style="padding:6px 8px; border-radius:6px; border:1px solid #ccc;">
+      <p style="margin-top:8px;">Hello, {{ name || 'stranger' }}</p>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label style="display:block; margin-bottom:6px;">Leave your email</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input [(ngModel)]="email" placeholder="email@example.com" style="padding:6px 8px; border-radius:6px; border:1px solid #ccc; flex:1;">
+        <!-- Используем геттер isButtonDisabled из TS -->
+        <button [disabled]="isButtonDisabled" (click)="subscribe()">Subscribe</button>
+      </div>
+      <p style="color:green; margin-top:8px;">{{ subscribedMessage }}</p>
+    </div>
+
     <p class="note">No address or sensitive data.</p>
   </article>
 

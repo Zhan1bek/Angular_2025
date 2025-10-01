@@ -54,3 +54,9 @@
   margin-top: 24px;
   font-size: 14px;
 }
+
+.highlight {
+  background: linear-gradient(180deg, #fff9e6, #fff);
+  border-color: #ffeaa7;
+  box-shadow: 0 6px 18px rgba(255, 200, 50, 0.06);
+}
