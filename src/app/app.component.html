@@ -41,14 +41,17 @@
       <label style="display:block; margin-bottom:6px;">Leave your email</label>
       <div style="display:flex; gap:8px; align-items:center;">
         <input [(ngModel)]="email" placeholder="email@example.com" style="padding:6px 8px; border-radius:6px; border:1px solid #ccc; flex:1;">
-        <!-- Используем геттер isButtonDisabled из TS -->
-        <button [disabled]="isButtonDisabled" (click)="subscribe()">Subscribe</button>
+        <button [disabled]="isButtonDisabled()" (click)="subscribe()">Subscribe</button>
       </div>
       <p style="color:green; margin-top:8px;">{{ subscribedMessage }}</p>
     </div>
 
     <p class="note">No address or sensitive data.</p>
   </article>
+
+  <h1>My Angular App</h1>
+  <app-spacex-list></app-spacex-list>
+
 
   <footer class="foot">
     <p>© 2025 Zhan1bek Myrzakhanov</p>

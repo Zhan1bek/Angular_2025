@@ -1,0 +1,14 @@
+<h2>SpaceX Launches</h2>
+<button (click)="loadData()">Load Launches</button>
+
+<ul *ngIf="loaded">
+  <li *ngFor="let launch of launches">
+    <strong>{{ launch.name }}</strong>
+    <br>
+    Date: {{ launch.date_utc | date:'medium' }}
+    <br>
+    <span *ngIf="launch.success === true" style="color:green;">✅ Success</span>
+    <span *ngIf="launch.success === false" style="color:red;">❌ Failed</span>
+    <hr>
+  </li>
+</ul>
