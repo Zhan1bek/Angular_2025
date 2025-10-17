@@ -1,14 +1,26 @@
 <h2>SpaceX Launches</h2>
-<button (click)="loadData()">Load Launches</button>
 
-<ul *ngIf="loaded">
-  <li *ngFor="let launch of launches">
-    <strong>{{ launch.name }}</strong>
-    <br>
-    Date: {{ launch.date_utc | date:'medium' }}
-    <br>
-    <span *ngIf="launch.success === true" style="color:green;">✅ Success</span>
-    <span *ngIf="launch.success === false" style="color:red;">❌ Failed</span>
-    <hr>
+<div class="toolbar">
+  <input
+    type="text"
+    class="search"
+    placeholder="Search launches by name (e.g., Starlink)"
+    (input)="onSearch($any($event.target).value)" />
+  <span class="hint" *ngIf="loading">Loading...</span>
+  <span class="err" *ngIf="!loading && errorMsg">{{ errorMsg }}</span>
+</div>
+
+<ul class="list" *ngIf="(results$ | async) as launches">
+  <li class="item" *ngFor="let launch of launches; trackBy: trackById">
+    <div class="title">{{ launch.name }}</div>
+    <div class="meta">
+      {{ launch.date_utc | date:'medium' }}
+      <span *ngIf="launch.success === true" class="ok">✅ Success</span>
+      <span *ngIf="launch.success === false" class="fail">❌ Failed</span>
+    </div>
+  </li>
+
+  <li class="empty" *ngIf="!launches.length && !loading && !errorMsg">
+    No results
   </li>
 </ul>
